@@ -304,7 +304,7 @@
   .x-proj:not(.x-proj--solo) .x-proj__txt{display:grid;grid-template-columns:subgrid}
   .x-proj:not(.x-proj--solo) .x-proj__head{grid-column:1/span 6}
   .x-proj.x-proj--duo .x-proj__meta{grid-column:9/span 4;margin-top:0}
-  .x-proj.x-proj--trio .x-proj__meta{grid-column:7/span 6}
+  .x-proj.x-proj--trio .x-proj__meta{grid-column:7/span 6;margin-top:0}
   .x-proj--solo .x-proj__imgs{grid-column:1/span 8}
   .x-proj--solo .media{grid-column:1/-1}
   .x-proj--solo .x-proj__txt{grid-column:9/span 4;align-self:end}
