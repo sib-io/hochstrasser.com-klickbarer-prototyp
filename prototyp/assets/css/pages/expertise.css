@@ -124,6 +124,24 @@
           <text class="x-way__t">Beschriftung</text> <text class="x-way__t is-on">…</text>
         </svg>
       Im Raster: .grid mit s-6 (Text) + s-5 o-8 (Grafik).
+
+   9  .x-proj    Projekt zwischen zwei Textsektionen (Bilder, Headline = Kernthema
+      der Profil-Seite, Projekttitel, Link). Ganze Fläche ist klickbar.
+        <section class="wrap band rv">
+          <div class="x-proj x-proj--duo">
+            <div class="x-proj__imgs"><div class="media"><img …></div> …</div>
+            <div class="x-proj__txt">
+              <h2 class="t-h2 x-proj__head">Bestand weiterdenken</h2>
+              <div class="x-proj__meta"><p class="t-h4">Titel</p>
+                <p class="t-label">Rolle (optional)</p><a class="link-arrow" …>…</a></div>
+            </div>
+          </div>
+        </section>
+      --solo  1 Bild, Text daneben (8 | 4)
+      --duo   2 Bilder (8 | 4), zweites Hochformat; Text darunter
+      --trio  3 Bilder (6 | 3 | 3), zweites und drittes Hochformat; Text darunter
+      Neben einer weißen Sektion .band--flush-top bzw. .band--flush-bottom
+      ergänzen, damit sich die Abstände nicht verdoppeln.
    ============================================================ */
 
 /* 1 Ziele ---------------------------------------------------- */
@@ -263,3 +281,32 @@
 @media (min-width:1200px){.x-way__t{font-size:17px}}
 .x-way__win{fill:var(--paper);stroke:none}
 .x-way__dot{fill:var(--ink)}
+
+/* 9 Projekt -------------------------------------------------- */
+.x-proj{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);row-gap:var(--sp-4)}
+.x-proj__imgs,.x-proj__txt{grid-column:1/-1;min-width:0}
+.x-proj__imgs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--sp-2)}
+.x-proj .media{grid-column:1/-1;aspect-ratio:3/2}
+.x-proj--trio .media+.media{grid-column:span 6;aspect-ratio:3/4}
+.x-proj .media>img{transition:transform .8s var(--ease)}
+.x-proj:hover .media>img{transform:scale(1.02)}
+.x-proj__meta{margin-top:var(--sp-3)}
+.x-proj__meta>.t-label{margin-top:var(--sp-1)}
+.x-proj__meta>.link-arrow{margin-top:var(--sp-3)}
+.x-proj .link-arrow::after{content:'';position:absolute;inset:0}
+@media (min-width:900px){
+  .x-proj__imgs{gap:var(--gutter)}
+  .x-proj--duo .media:first-child{grid-column:span 8}
+  .x-proj--duo .media+.media{grid-column:span 4;aspect-ratio:auto}
+  .x-proj--trio .media:first-child{grid-column:span 6}
+  .x-proj--trio .media+.media{grid-column:span 3;aspect-ratio:auto}
+  .x-proj :is(.media+.media)>img{position:absolute;inset:0}
+  .x-proj:not(.x-proj--solo) .x-proj__txt{display:grid;grid-template-columns:subgrid}
+  .x-proj:not(.x-proj--solo) .x-proj__head{grid-column:1/span 6}
+  .x-proj.x-proj--duo .x-proj__meta{grid-column:9/span 4;margin-top:0}
+  .x-proj.x-proj--trio .x-proj__meta{grid-column:7/span 6}
+  .x-proj--solo .x-proj__imgs{grid-column:1/span 8}
+  .x-proj--solo .media{grid-column:1/-1}
+  .x-proj--solo .x-proj__txt{grid-column:9/span 4;align-self:end}
+}
+@media (prefers-reduced-motion:reduce){.x-proj .media>img{transition:none}.x-proj:hover .media>img{transform:none}}

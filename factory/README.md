@@ -77,6 +77,7 @@ prototyp/
 - FLZ-Projektbilder: `assets/img/flz/02_header-23.jpg … 14_landscape-1.jpg` (05 ist Hochformat), Kachelbild `01_3_square_500x500_acf_cropped.jpg`.
 - Weitere Projektbilder: `assets/img/<name>/` (Original-Dateinamen der Live-Seite, längste Kante ≤ 2000 px, Kachelbild `*_500x500_acf_cropped.jpg`).
 - Projektarchiv (`projekte.html`) und Startseiten-Kacheln: Kachelbild der Live-Seite je Projekt unter `assets/img/<projekt-titel-als-slug>/` (Original-Dateiname, quadratisch 500 bzw. 800 px), Pfad als letzte Spalte in `assets/js/pages/projekte.js`; Projekte mit Detailseite nehmen das Bild aus `projektseiten.js`.
+- Projekte auf den Expertise-Unterseiten (`.x-proj`, Modul 9 in `pages/expertise.css`): Live-Bilder als JPEG, längste Kante 1800 px, unter `assets/img/<projekt>/<projekt>-<nr>.jpg` (Nummer wie auf der Live-Seite). Headline = Kernthema der Profil-Seite. Diese Blöcke stehen nicht im Ausgangstext und erscheinen in `check.py text` als Abweichung.
 - Immer `alt` (aus dem Ausgangstext, korrekt geschrieben), `loading="lazy"` außer beim ersten Bild.
 
 ## Text: 1:1, aber korrektes Deutsch
